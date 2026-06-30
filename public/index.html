@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Image MetaHub Discord Gallery</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <aside class="filters">
+        <div>
+          <h1>MetaHub Gallery</h1>
+          <p id="galleryMeta">Loading gallery...</p>
+        </div>
+        <label>
+          Search
+          <input id="q" type="search" placeholder="prompt, model, LoRA, author..." />
+        </label>
+        <label>
+          Generator
+          <select id="generator"><option value="">Any</option></select>
+        </label>
+        <label>
+          Model
+          <select id="model"><option value="">Any</option></select>
+        </label>
+        <label>
+          Sampler
+          <select id="sampler"><option value="">Any</option></select>
+        </label>
+        <label>
+          Dimensions
+          <select id="dimensions"><option value="">Any</option></select>
+        </label>
+        <label>
+          LoRA
+          <input id="lora" type="search" placeholder="LoRA name" />
+        </label>
+        <label>
+          Date
+          <input id="date" type="date" />
+        </label>
+        <button id="clearFilters" type="button">Clear</button>
+      </aside>
+
+      <section class="content">
+        <div class="toolbar">
+          <strong id="resultCount">0 images</strong>
+        </div>
+        <section id="grid" class="grid" aria-live="polite"></section>
+      </section>
+    </main>
+
+    <dialog id="detail">
+      <button id="closeDetail" class="iconButton" type="button" aria-label="Close">x</button>
+      <div id="detailBody"></div>
+    </dialog>
+
+    <script type="module" src="/static/app.js"></script>
+  </body>
+</html>
